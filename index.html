@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClickShot | Premium Cinematic Equipment Rental</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0A0A0A; }
+        .serif-title { font-family: 'Cormorant Garamond', serif; }
+        .step-panel { display: none; }
+        .step-panel.active { display: block; animation: fadeIn 0.4s ease-in-out forwards; }
+        .page-view { display: none; }
+        .page-view.active-view { display: flex; animation: fadeIn 0.5s ease-in-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-black">
+
+    <nav class="border-b border-white/10 px-6 py-6 md:px-12 flex justify-between items-center backdrop-blur-md sticky top-0 z-50 bg-black/50">
+        <a href="#" onclick="switchPage('landing')" class="serif-title text-2xl tracking-widest font-semibold uppercase text-amber-500">ClickShot</a>
+        <div class="flex items-center gap-6">
+            <span id="globalStepTracker" class="hidden text-xs uppercase tracking-widest text-gray-500">Step 1 of 10</span>
+            <button id="navActionBtn" onclick="switchPage('booking')" class="bg-amber-500 text-black px-6 py-2.5 rounded-full text-sm font-medium tracking-wide hover:bg-amber-400 transition-all duration-300 shadow-lg shadow-amber-500/10">Book Suite</button>
+        </div>
+    </nav>
+
+    <main id="landingPage" class="page-view active-view flex-grow flex-col justify-center px-6 py-16 md:px-12 max-w-6xl mx-auto w-full">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full">
+            
+            <div class="space-y-6">
+                <span class="text-xs uppercase tracking-[0.3em] text-amber-500 font-medium">The Ultra-Luxury Standard</span>
+                <h1 class="serif-title text-4xl md:text-6xl font-light leading-tight text-white">
+                    Capture cinema-grade perfection.
+                </h1>
+                <p class="text-gray-400 font-light leading-relaxed max-w-md">
+                    ClickShot grants creators, studios, and visionaries instant on-demand access to the world’s finest digital cinematography tools.
+                </p>
+                <div class="pt-4">
+                    <button onclick="switchPage('booking')" class="group inline-flex items-center gap-3 text-sm tracking-widest uppercase text-amber-500 font-medium hover:text-amber-400 transition-colors cursor-pointer">
+                        Reserve Your Rig 
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white/[0.02] border border-white/10 rounded-2xl p-8 md:p-10 space-y-8 backdrop-blur-sm relative overflow-hidden group hover:border-amber-500/30 transition-colors duration-500">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full blur-3xl"></div>
+                <div>
+                    <h3 class="text-xs uppercase tracking-widest text-gray-500 mb-2">Flagship Body</h3>
+                    <p class="serif-title text-2xl text-amber-100 font-light leading-snug">
+                        Sony Venice 2 8K & RED V-Raptor XL systems featuring full-frame sensors.<br>
+                        Delivering unmatched 17+ stops of dynamic range with anamorphic aspect flexibility.
+                    </p>
+                </div>
+
+                <div class="border-t border-white/5 pt-6">
+                    <h3 class="text-xs uppercase tracking-widest text-gray-500 mb-2">Optics & Glass</h3>
+                    <p class="serif-title text-2xl text-amber-100 font-light leading-snug">
+                        Arri Signature Primes and Cooke Varotal zooms curated for cinematic texture.<br>
+                        Equipped with native PL-mounts, T1.8 speed apertures, and mesmerizing organic bokeh.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+
+    <main id="bookingPage" class="page-view flex-grow items-center justify-center px-4 py-12 hidden">
+        <div class="w-full max-w-xl bg-white/[0.02] border border-white/10 rounded-2xl p-8 md:p-10 shadow-2xl relative">
+            
+            <div class="absolute top-0 left-0 h-[2px] bg-amber-500 transition-all duration-300" id="progressBar" style="width: 10%;"></div>
+
+            <form id="luxuryBookingForm" onsubmit="handleFormSubmit(event)" class="space-y-8">
+                
+                <div class="step-panel active" data-step="1">
+                    <h2 class="serif-title text-3xl text-white mb-2">Select Camera System</h2>
+                    <p class="text-sm text-gray-400 mb-6">Choose your foundation body architecture.</p>
+                    <div class="space-y-3">
+                        <label class="block p-4 rounded-xl border border-white/10 bg-black/40 hover:border-amber-500/40 cursor-pointer transition-colors">
+                            <input type="radio" name="camera_body" value="Sony Venice 2 8K" checked class="accent-amber-500 mr-3">
+                            <span class="text-sm font-medium">Sony Venice 2 8K — <span class="text-amber-400">$850/day</span></span>
+                        </label>
+                        <label class="block p-4 rounded-xl border border-white/10 bg-black/40 hover:border-amber-500/40 cursor-pointer transition-colors">
+                            <input type="radio" name="camera_body" value="RED V-Raptor XL" class="accent-amber-500 mr-3">
+                            <span class="text-sm font-medium">RED V-Raptor XL — <span class="text-amber-400">$950/day</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="step-panel" data-step="2">
+                    <h2 class="serif-title text-3xl text-white mb-2">Select Optics Kit</h2>
+                    <p class="text-sm text-gray-400 mb-6">Choose your creative glass depth.</p>
+                    <div class="space-y-3">
+                        <label class="block p-4 rounded-xl border border-white/10 bg-black/40 hover:border-amber-500/40 cursor-pointer transition-colors">
+                            <input type="radio" name="lens_kit" value="Arri Signature Primes" checked class="accent-amber-500 mr-3">
+                            <span class="text-sm font-medium">Arri Signature Primes Set — <span class="text-amber-400">$600/day</span></span>
+                        </label>
+                        <label class="block p-4 rounded-xl border border-white/10 bg-black/40 hover:border-amber-500/40 cursor-pointer transition-colors">
+                            <input type="radio" name="lens_kit" value="Cooke Varotal Zoom" class="accent-amber-500 mr-3">
+                            <span class="text-sm font-medium">Cooke Varotal Anamorphic — <span class="text-amber-400">$750/day</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="step-panel" data-step="3">
+                    <h2 class="serif-title text-3xl text-white mb-2">Duration of Project</h2>
+                    <p class="text-sm text-gray-400 mb-6">Specify total requested timeline production days.</p>
+                    <select name="duration_days" id="duration_days" class="w-full p-4 rounded-xl border border-white/10 bg-black text-white focus:outline-none focus:border-amber-500 transition-colors">
+                        <option value="1">1 Production Day</option>
+                        <option value="3">3 Production Days (10% Volume Markdown)</option>
+                        <option value="7">7 Production Days (20% Premium Markdown)</option>
+                    </select>
+                </div>
+
+                <div class="step-panel" data-step="4">
+                    <h2 class="serif-title text-3xl text-white mb-2">Audio Integration</h2>
+                    <p class="text-sm text-gray-400 mb-6">Optional structural field sound integration.</p>
+                    <div class="space-y-3">
+                        <label class="block p-4 rounded-xl border border-white/10 bg-black/40 hover:border-amber-500/40 cursor-pointer transition-colors">
+                            <input type="radio" name="audio_package" value="None" checked class="accent-amber-500 mr-3">
+                            <span class="text-sm font-medium">No Integrated Audio Package — <span class="text-amber-400">$0</span></span>
+                        </label>
+                        <label class="block p-4 rounded-xl border border-white/10 bg-black/40 hover:border-amber-500/40 cursor-pointer transition-colors">
+                            <input type="radio" name="audio_package" value="Sennheiser & Sound Devices Premium Kit" class="accent-amber-500 mr-3">
+                            <span class="text-sm font-medium">Sennheiser & Sound Devices Kit — <span class="text-amber-400">$150/day</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="step-panel" data-step="5">
+                    <h2 class="serif-title text-3xl text-white mb-2">Logistics Preference</h2>
+                    <p class="text-sm text-gray-400 mb-6">Select distribution transit parameters.</p>
+                    <div class="space-y-3">
+                        <label class="block p-4 rounded-xl border border-white/10 bg-black/40 hover:border-amber-500/40 cursor-pointer transition-colors">
+                            <input type="radio" name="logistics" value="Vault Pickup" checked class="accent-amber-500 mr-3">
+                            <span class="text-sm font-medium">Secure Vault Handover (In-Store) — <span class="text-amber-400">$0</span></span>
+                        </label>
+                        <label class="block p-4 rounded-xl border border-white/10 bg-black/40 hover:border-amber-500/40 cursor-pointer transition-colors">
+                            <input type="radio" name="logistics" value="Armored Courier Delivery" class="accent-amber-500 mr-3">
+                            <span class="text-sm font-medium">White-Glove Armored Courier Dispatch — <span class="text-amber-400">$100</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="step-panel" data-step="6">
+                    <h2 class="serif-title text-3xl text-white mb-2">High-Speed Capture Media</h2>
+                    <p class="text-sm text-gray-400 mb-6">Select drive requirements matching capture formats.</p>
+                    <div class="space-y-3">
+                        <label class="block p-4 rounded-xl border border-white/10 bg-black/40 hover:border-amber-500/40 cursor-pointer transition-colors">
+                            <input type="radio" name="storage" value="1TB Pro Media" checked class="accent-amber-500 mr-3">
+                            <span class="text-sm font-medium">1TB High-Speed Pro Media Array — <span class="text-amber-400">$50/day</span></span>
+                        </label>
+                        <label class="block p-4 rounded-xl border border-white/10 bg-black/40 hover:border-amber-500/40 cursor-pointer transition-colors">
+                            <input type="radio" name="storage" value="4TB Pro Media Extreme" class="accent-amber-500 mr-3">
+                            <span class="text-sm font-medium">4TB High-Speed Extreme Array Pack — <span class="text-amber-400">$120/day</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="step-panel" data-step="7">
+                    <h2 class="serif-title text-3xl text-white mb-2">Loss & Damage Indemnity</h2>
+                    <p class="text-sm text-gray-400 mb-6">Choose risk allocation policy.</p>
+                    <div class="space-y-3">
+                        <label class="block p-4 rounded-xl border border-white/10 bg-black/40 hover:border-amber-500/40 cursor-pointer transition-colors">
+                            <input type="radio" name="insurance" value="Standard Coverage" checked class="accent-amber-500 mr-3">
+                            <span class="text-sm font-medium">Standard Protection ($5k Deductible) — <span class="text-amber-400">$75/day</span></span>
+                        </label>
+                        <label class="block p-4 rounded-xl border border-white/10 bg-black/40 hover:border-amber-500/40 cursor-pointer transition-colors">
+                            <input type="radio" name="insurance" value="Zero Liability Premium" class="accent-amber-500 mr-3">
+                            <span class="text-sm font-medium">Zero-Liability Platinum Endorsement — <span class="text-amber-400">$180/day</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="step-panel" data-step="8">
+                    <h2 class="serif-title text-3xl text-white mb-2">Production Title Account</h2>
+                    <p class="text-sm text-gray-400 mb-6">Enter legal name or corresponding agency title.</p>
+                    <input type="text" id="client_name" name="client_name" placeholder="E.g., Julian Vance" required class="w-full p-4 rounded-xl border border-white/10 bg-black text-white focus:outline-none focus:border-amber-500 transition-colors">
+                </div>
+
+                <div class="step-panel" data-step="9">
+                    <h2 class="serif-title text-3xl text-white mb-2">Secure Routing Destination</h2>
+                    <p class="text-sm text-gray-400 mb-6">Specify email point contact for digital security manifest.</p>
+                    <input type="email" id="client_email" name="client_email" placeholder="E.g., design@studio-vance.com" required class="w-full p-4 rounded-xl border border-white/10 bg-black text-white focus:outline-none focus:border-amber-500 transition-colors">
+                </div>
+
+                <div class="step-panel" data-step="10">
+                    <h2 class="serif-title text-3xl text-white mb-2">Review Manifest</h2>
+                    <p class="text-sm text-gray-400 mb-6">Confirm and securely execute allocation reservation.</p>
+                    <div class="bg-white/[0.03] rounded-xl p-5 border border-white/5 space-y-2 text-sm">
+                        <div class="flex justify-between"><span class="text-gray-400">Camera Core:</span> <span id="reviewRig" class="text-white">-</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Optics Module:</span> <span id="reviewGlass" class="text-white">-</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Production Term:</span> <span id="reviewDuration" class="text-white">-</span></div>
+                        <div class="border-t border-white/10 pt-2 mt-2 flex justify-between font-semibold">
+                            <span class="text-amber-500 text-base">Estimated Invoice Gross:</span> <span id="reviewTotal" class="text-amber-500 text-base">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                    <button type="button" id="prevBtn" onclick="navigateStep(-1)" class="text-sm text-gray-500 hover:text-white transition-colors invisible">Back</button>
+                    <button type="button" id="nextBtn" onclick="navigateStep(1)" class="bg-white text-black px-8 py-3 rounded-full text-sm font-medium hover:bg-gray-200 transition-all ml-auto cursor-pointer">Continue</button>
+                    <button type="submit" id="submitBtn" class="bg-amber-500 text-black px-8 py-3 rounded-full text-sm font-medium hover:bg-amber-400 transition-all hidden ml-auto cursor-pointer">Secure Booking</button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <footer class="border-t border-white/10 px-6 py-8 md:px-12 bg-black">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
+            <p class="text-xs text-gray-600 font-light">&copy; 2026 ClickShot Luxury Rentals. All rights reserved.</p>
+            
+            <div class="text-center sm:text-right">
+                <div class="serif-title text-xl tracking-[0.25em] font-bold text-white uppercase">
+                    CLICK<span class="text-amber-500">SHOT</span>
+                </div>
+                <a href="https://nammaweb.com" target="_blank" rel="noopener noreferrer" class="block text-[10px] tracking-widest text-gray-500 uppercase hover:text-amber-400 transition-colors mt-1">
+                    helpline into namma web.com
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 10;
+
+        // SPA Route Switching State Logic
+        function switchPage(pageId) {
+            const landing = document.getElementById('landingPage');
+            const booking = document.getElementById('bookingPage');
+            const tracker = document.getElementById('globalStepTracker');
+            const navBtn = document.getElementById('navActionBtn');
+
+            if(pageId === 'booking') {
+                landing.classList.add('hidden');
+                landing.classList.remove('active-view');
+                booking.classList.remove('hidden');
+                booking.classList.add('active-view');
+                tracker.classList.remove('hidden');
+                navBtn.classList.add('opacity-0', 'pointer-events-none');
+                currentStep = 1;
+                updateStepUI();
+            } else {
+                booking.classList.add('hidden');
+                booking.classList.remove('active-view');
+                landing.classList.remove('hidden');
+                landing.classList.add('active-view');
+                tracker.classList.add('hidden');
+                navBtn.classList.remove('opacity-0', 'pointer-events-none');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Form 10-Step Wizard Navigation Controller
+        function updateStepUI() {
+            document.querySelectorAll('.step-panel').forEach(panel => {
+                panel.classList.remove('active');
+                if(parseInt(panel.getAttribute('data-step')) === currentStep) {
+                    panel.classList.add('active');
+                }
+            });
+
+            document.getElementById('globalStepTracker').innerText = `Step ${currentStep} of ${totalSteps}`;
+            document.getElementById('progressBar').style.width = `${(currentStep / totalSteps) * 100}%`;
+
+            if (currentStep === 1) {
+                document.getElementById('prevBtn').classList.add('invisible');
+            } else {
+                document.getElementById('prevBtn').classList.remove('invisible');
+            }
+
+            if (currentStep === totalSteps) {
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('submitBtn').classList.remove('hidden');
+                calculateEstimateInvoice();
+            } else {
+                document.getElementById('nextBtn').classList.remove('hidden');
+                document.getElementById('submitBtn').classList.add('hidden');
+            }
+        }
+
+        function navigateStep(direction) {
+            if (direction === 1) {
+                const currentPanel = document.querySelector(`.step-panel[data-step="${currentStep}"]`);
+                const inputs = currentPanel.querySelectorAll('input[required]');
+                let valid = true;
+                inputs.forEach(input => { if(!input.value || !input.checkValidity()) valid = false; });
+                if(!valid) { alert('Please fulfill the requested parameter field accurately before continuing.'); return; }
+            }
+
+            currentStep += direction;
+            if (currentStep < 1) currentStep = 1;
+            if (currentStep > totalSteps) currentStep = totalSteps;
+            updateStepUI();
+        }
+
+        // Real-time Pricing Formulation Algorithm
+        function calculateEstimateInvoice() {
+            const form = document.getElementById('luxuryBookingForm');
+            const data = new FormData(form);
+
+            const basePrices = { "Sony Venice 2 8K": 850, "RED V-Raptor XL": 950 };
+            const lensPrices = { "Arri Signature Primes": 600, "Cooke Varotal Zoom": 750 };
+            const audioPrices = { "None": 0, "Sennheiser & Sound Devices Premium Kit": 150 };
+            const deliveryPrices = { "Vault Pickup": 0, "Armored Courier Delivery": 100 };
+            const storagePrices = { "1TB Pro Media": 50, "4TB Pro Media Extreme": 120 };
+            const insurancePrices = { "Standard Coverage": 75, "Zero Liability Premium": 180 };
+
+            const days = parseInt(data.get('duration_days') || 1);
+            let dailyRate = basePrices[data.get('camera_body')] + 
+                            lensPrices[data.get('lens_kit')] + 
+                            audioPrices[data.get('audio_package')] + 
+                            storagePrices[data.get('storage')] + 
+                            insurancePrices[data.get('insurance')];
+            
+            let total = (dailyRate * days) + deliveryPrices[data.get('logistics')];
+
+            if(days === 3) total = total * 0.9;
+            if(days === 7) total = total * 0.8;
+
+            document.getElementById('reviewRig').innerText = data.get('camera_body');
+            document.getElementById('reviewGlass').innerText = data.get('lens_kit');
+            document.getElementById('reviewDuration').innerText = `${days} Production Day(s)`;
+            document.getElementById('reviewTotal').innerText = `$${Math.round(total).toLocaleString()}`;
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Manifest Confirmed! Your dynamic luxury reservation hold has been securely registered.');
+            switchPage('landing');
+        }
+    </script>
+</body>
+</html>
